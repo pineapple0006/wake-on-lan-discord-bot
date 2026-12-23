@@ -124,7 +124,7 @@ async def list(user: discord.Interaction):
 @app_commands.allowed_contexts(guilds=True, dms=True, private_channels=True)
 @app_commands.user_install()
 async def wake(user: discord.Interaction, computer_name: str):
-    computer_name = computer_name.lower()
+    computer_name = computer_name.replace(" ", "").title()
     computer = computers[str(user.user.id)].get(computer_name, None)
     if computer == None:
         await user.response.send_message(
