@@ -39,7 +39,6 @@ async def on_ready():
 async def add(
     user: discord.Interaction,
     computer_name: str,
-    ip_address: str,
     mac_address: str,
 ):
     computer_name = computer_name.replace(" ", "").title()
