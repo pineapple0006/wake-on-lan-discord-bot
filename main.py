@@ -1,8 +1,8 @@
+import subprocess
 import json
 import os
 
 import discord
-import wakeonlan
 from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
@@ -50,19 +50,18 @@ async def add(
         f"""
     -------- Adding computer --------
     Name:\t{computer_name}
-    IP:\t\t{ip_address}
     MAC:\t{mac_address}
     ---------------------------------
     """
     )
 
-    computers[str(user.user.id)][computer_name] = {"ip": ip_address, "mac": mac_address}
+    computers[str(user.user.id)][computer_name] = {"mac": mac_address}
     print("Done adding computer.")
 
     save_computers()
 
     await user.response.send_message(
-        f"Successfully added {computer_name} with IP address {ip_address} and MAC address {mac_address} to your computers!",
+        f"Successfully added {computer_name} with MAC address {mac_address} to your computers!",
         ephemeral=True,
     )
 
@@ -133,7 +132,7 @@ async def wake(user: discord.Interaction, computer_name: str):
         )
         return
 
-    wakeonlan.wake(computer["mac"], host=computer["ip"])
+    subprocess.run(["wakeonlan", computer["mac"]])
     await user.response.send_message(
         f"Successfully sent wake signal to '{computer_name}'.",
         ephemeral=True,
